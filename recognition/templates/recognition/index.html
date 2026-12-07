@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiragana recognition</title>
+  <link rel="stylesheet" href="{% static 'recognition/style.css' %}">
+  <script defer src="{% static 'recognition/script.js' %}"></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">JAPANESE HANDWRITING · CNN</p><h1>Hiragana recognition</h1><p>Draw one hiragana and discover the five most likely matches.</p></header>
+  <div class="layout">
+    <!-- Drawing controls and CSRF protection for the upload. -->
+    <section class="card">
+      <h2>Draw a hiragana</h2>
+      <form id="drawing-form" action="{% url 'predict' %}">{% csrf_token %}
+        <canvas id="canvas" width="320" height="320" aria-label="Hiragana drawing area"></canvas>
+        <div class="buttons"><button id="recognize" type="submit">Recognize</button><button id="clear" type="button">Clear</button></div>
+      </form>
+      <p class="hint">Use your mouse or touchscreen. Draw a single character.</p>
+    </section>
+    <!-- Predictions are inserted safely by JavaScript. -->
+    <section class="card"><h2>Top 5 predictions</h2><p id="status" role="status">Your results will appear here.</p><ol id="results"></ol><p class="hint">Scores are model confidence estimates, not guaranteed probabilities of correctness.</p></section>
+  </div>
+</main>
+</body>
+</html>
