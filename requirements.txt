@@ -1,0 +1,4 @@
+Django>=5.2,<6.1
+torch>=2.0
+torchvision
+Pillow>=10
